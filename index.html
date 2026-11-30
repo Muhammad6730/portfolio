@@ -554,6 +554,11 @@ main,footer,header{position:relative;z-index:2}
 .lab-repo svg{width:16px;height:16px}
 .lab-repo:hover{text-decoration:underline;text-underline-offset:4px}
 .lab-more{text-align:center;margin-top:32px}
+.lab-grid{grid-auto-flow:dense}
+@media (min-width:1081px){
+  .lab-grid.is-all .lab-card.feature{grid-column:span 2}
+  .lab-grid.is-all .lab-card.feature .lab-thumb{aspect-ratio:2.6/1}
+}
 .lab-more[hidden]{display:none}
 /* Lightbox */
 .lightbox{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%;color:var(--text)}
@@ -1263,46 +1268,133 @@ main,footer,header{position:relative;z-index:2}
       </article>
     </div>
 
-    <!-- ============ AUTOMATION LAB: workflows from github.com/Muhammad6730 ============ -->
+    <!-- ============ AUTOMATION LAB: featured automations (repos at github.com/Muhammad6730) ============ -->
     <div class="lab" id="lab">
       <div class="lab-head">
         <div>
           <span class="eyebrow reveal">Automation Lab</span>
-          <h3 class="lab-title reveal" data-delay="1">17 workflows, <em>open on GitHub</em>.</h3>
-          <p class="lead reveal" data-delay="2">Real n8n and Make.com builds with their workflow canvases. Click any screenshot to enlarge it.</p>
+          <h3 class="lab-title reveal" data-delay="1">Featured automation <em>projects</em>.</h3>
+          <p class="lead reveal" data-delay="2">Hand-picked builds across GoHighLevel, Make.com and n8n. Click any screenshot to enlarge it.</p>
         </div>
         <a href="https://github.com/Muhammad6730?tab=repositories" target="_blank" rel="noopener" class="btn btn-ghost magnetic reveal" data-delay="2">All repositories
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
         </a>
       </div>
-      <div class="lab-filters reveal" role="group" aria-label="Filter workflows">
-        <button type="button" class="filter active" data-filter="all">All</button>
-        <button type="button" class="filter" data-filter="ai">AI Agents</button>
-        <button type="button" class="filter" data-filter="business">Business Ops</button>
-        <button type="button" class="filter" data-filter="security">Security</button>
-        <button type="button" class="filter" data-filter="monitoring">Monitoring</button>
-        <button type="button" class="filter" data-filter="make">Make.com</button>
+      <div class="lab-filters reveal" role="group" aria-label="Filter projects by platform">
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="ghl" aria-pressed="false">GoHighLevel</button>
+        <button type="button" class="filter" data-filter="make" aria-pressed="false">Make.com</button>
+        <button type="button" class="filter" data-filter="n8n" aria-pressed="false">n8n</button>
       </div>
-      <div class="lab-grid" id="labGrid">
-        <article class="lab-card glass spot" data-cat="make business">
-          <button class="lab-thumb" type="button" data-full="images/projects/lead-qualification-crm.webp" data-title="AI Lead Qualification &amp; CRM Automation" aria-label="Enlarge workflow screenshot: AI Lead Qualification &amp; CRM Automation">
-            <img src="images/projects/lead-qualification-crm.webp" alt="AI Lead Qualification &amp; CRM Automation workflow in Make.com" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">Make.com</span>
+      <div class="lab-grid is-all" id="labGrid">
+        <article class="lab-card glass spot feature" data-cat="ghl">
+          <button class="lab-thumb" type="button" data-full="images/projects/ghl-aesthetic-clinic.webp" data-title="AI-Powered Aesthetic Clinic CRM" aria-label="Enlarge screenshot: AI-Powered Aesthetic Clinic CRM">
+            <img src="images/projects/ghl-aesthetic-clinic.webp" alt="AI-Powered Aesthetic Clinic CRM built in GoHighLevel" loading="lazy" width="1400" height="700">
+            <span class="lab-plat">GoHighLevel</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
           <div class="lab-body">
-            <h4>AI Lead Qualification &amp; CRM Automation</h4>
-            <p>Watches Gmail, qualifies each lead with Google Gemini, upserts the contact in HubSpot and routes it to a HOT, WARM or COLD follow-up path.</p>
-            <div class="chips"><span class="chip">Make.com</span><span class="chip">Gemini</span><span class="chip">HubSpot</span><span class="chip">Gmail</span><span class="chip">Router</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Lead-Qualification-and-CRM-Automation-make.com" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <h4>AI-Powered Aesthetic Clinic CRM</h4>
+            <p>AI voice receptionist, SMS and chat AI agents, AI call scoring and the full patient journey: instant response, confirmations, reminders and no-show recovery.</p>
+            <div class="chips"><span class="chip">GHL</span><span class="chip">AI Voice Agent</span><span class="chip">Conversation AI</span><span class="chip">Workflows</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/GHL-AI-Aesthetic-Clinic-CRM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
               View on GitHub
             </a>
           </div>
         </article>
-        <article class="lab-card glass spot" data-cat="business ai">
-          <button class="lab-thumb" type="button" data-full="images/projects/client-onboarding.webp" data-title="AI Client Onboarding &amp; Documents" aria-label="Enlarge workflow screenshot: AI Client Onboarding &amp; Documents">
-            <img src="images/projects/client-onboarding.webp" alt="AI Client Onboarding &amp; Documents workflow in n8n" loading="lazy" width="1200" height="520">
+        <article class="lab-card glass spot" data-cat="ghl">
+          <button class="lab-thumb" type="button" data-full="images/projects/ghl-home-services.webp" data-title="Home Services Funnel + Smart Scheduling" aria-label="Enlarge screenshot: Home Services Funnel + Smart Scheduling">
+            <img src="images/projects/ghl-home-services.webp" alt="Home Services Funnel + Smart Scheduling built in GoHighLevel" loading="lazy" width="1400" height="700">
+            <span class="lab-plat">GoHighLevel</span>
+            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <div class="lab-body">
+            <h4>Home Services Funnel + Smart Scheduling</h4>
+            <p>Survey funnel with Meta Conversion API, instant contractor alerts and an SMS follow-up system that keeps chasing leads until they book an onsite inspection.</p>
+            <div class="chips"><span class="chip">GHL</span><span class="chip">Funnels</span><span class="chip">Meta CAPI</span><span class="chip">SMS</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/GHL-Home-Services-Funnel-Scheduling" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+        <article class="lab-card glass spot" data-cat="ghl">
+          <button class="lab-thumb" type="button" data-full="images/projects/ghl-auto-detailing.webp" data-title="Auto Detailing CRM + Bilingual Messenger" aria-label="Enlarge screenshot: Auto Detailing CRM + Bilingual Messenger">
+            <img src="images/projects/ghl-auto-detailing.webp" alt="Auto Detailing CRM + Bilingual Messenger built in GoHighLevel" loading="lazy" width="1400" height="700">
+            <span class="lab-plat">GoHighLevel</span>
+            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <div class="lab-body">
+            <h4>Auto Detailing CRM + Bilingual Messenger</h4>
+            <p>Live pipeline automation for a Canadian detailing business (15,000+ contacts processed) with English and French Messenger automation.</p>
+            <div class="chips"><span class="chip">GHL</span><span class="chip">Pipelines</span><span class="chip">Messenger</span><span class="chip">EN / FR</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/GHL-Auto-Detailing-CRM-Bilingual-Messenger" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+        <article class="lab-card glass spot" data-cat="ghl">
+          <button class="lab-thumb" type="button" data-full="images/projects/ghl-n8n-integrations.webp" data-title="GoHighLevel + n8n API Integrations" aria-label="Enlarge screenshot: GoHighLevel + n8n API Integrations">
+            <img src="images/projects/ghl-n8n-integrations.webp" alt="GoHighLevel + n8n API Integrations built in GHL + n8n" loading="lazy" width="1400" height="700">
+            <span class="lab-plat">GHL + n8n</span>
+            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <div class="lab-body">
+            <h4>GoHighLevel + n8n API Integrations</h4>
+            <p>WooCommerce, WordPress and Lovable apps synced into GHL via n8n, webhooks and the GHL API, plus won-deal handoff to operations.</p>
+            <div class="chips"><span class="chip">GHL API</span><span class="chip">n8n</span><span class="chip">Webhooks</span><span class="chip">WooCommerce</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/GHL-n8n-API-Integrations" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+        <article class="lab-card glass spot feature" data-cat="make">
+          <button class="lab-thumb" type="button" data-full="images/projects/make-lead-qualification.webp" data-title="AI Lead Qualification &amp; Smart CRM Routing" aria-label="Enlarge screenshot: AI Lead Qualification &amp; Smart CRM Routing">
+            <img src="images/projects/make-lead-qualification.webp" alt="AI Lead Qualification &amp; Smart CRM Routing built in Make.com" loading="lazy" width="1400" height="700">
+            <span class="lab-plat">Make.com</span>
+            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <div class="lab-body">
+            <h4>AI Lead Qualification &amp; Smart CRM Routing</h4>
+            <p>Gmail leads scored by Gemini AI, upserted in HubSpot and routed HOT / WARM / COLD with tasks, Slack alerts and a timed follow-up email.</p>
+            <div class="chips"><span class="chip">Make.com</span><span class="chip">Gemini</span><span class="chip">HubSpot</span><span class="chip">Slack</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Lead-Qualification-and-CRM-Automation-make.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+        <article class="lab-card glass spot" data-cat="make">
+          <button class="lab-thumb" type="button" data-full="images/projects/make-purchase-fraud.webp" data-title="AI Purchase Approval &amp; Fraud Detection" aria-label="Enlarge screenshot: AI Purchase Approval &amp; Fraud Detection">
+            <img src="images/projects/make-purchase-fraud.webp" alt="AI Purchase Approval &amp; Fraud Detection built in Make.com" loading="lazy" width="1400" height="700">
+            <span class="lab-plat">Make.com</span>
+            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <div class="lab-body">
+            <h4>AI Purchase Approval &amp; Fraud Detection</h4>
+            <p>Purchase requests classified by Gemini and routed to Auto-Approve, Manager, Finance or Fraud Review, each with Slack, email and a sheet update.</p>
+            <div class="chips"><span class="chip">Make.com</span><span class="chip">Gemini</span><span class="chip">Google Sheets</span><span class="chip">Slack</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Purchase-Approval-Fraud-Detection-make.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+        <article class="lab-card glass spot" data-cat="make">
+          <button class="lab-thumb" type="button" data-full="images/projects/make-content-review.webp" data-title="Content Review + Slack Approval" aria-label="Enlarge screenshot: Content Review + Slack Approval">
+            <img src="images/projects/make-content-review.webp" alt="Content Review + Slack Approval built in Make.com" loading="lazy" width="1400" height="700">
+            <span class="lab-plat">Make.com</span>
+            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <div class="lab-body">
+            <h4>Content Review + Slack Approval</h4>
+            <p>Webhook content intake, AI quality check and human approval in Slack. Drafts that need work go back to the editor and are tracked in Airtable.</p>
+            <div class="chips"><span class="chip">Make.com</span><span class="chip">Webhooks</span><span class="chip">AI</span><span class="chip">Airtable</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/Content-Review-Slack-Approval-make.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+        <article class="lab-card glass spot" data-cat="n8n">
+          <button class="lab-thumb" type="button" data-full="images/projects/client-onboarding.webp" data-title="AI Client Onboarding &amp; Documents" aria-label="Enlarge screenshot: AI Client Onboarding &amp; Documents">
+            <img src="images/projects/client-onboarding.webp" alt="AI Client Onboarding &amp; Documents built in n8n" loading="lazy" width="1400" height="700">
             <span class="lab-plat">n8n</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
@@ -1310,254 +1402,44 @@ main,footer,header{position:relative;z-index:2}
             <h4>AI Client Onboarding &amp; Documents</h4>
             <p>Reads client emails, extracts business details with Gemini, creates a Drive folder and generates a client profile, call guide and readiness diagnostic.</p>
             <div class="chips"><span class="chip">n8n</span><span class="chip">Gemini</span><span class="chip">Gmail</span><span class="chip">Google Drive</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/ai-client-onboarding-automation" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/ai-client-onboarding-automation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
               View on GitHub
             </a>
           </div>
         </article>
-        <article class="lab-card glass spot" data-cat="ai">
-          <button class="lab-thumb" type="button" data-full="images/projects/travel-agent.webp" data-title="AI Travel Agent" aria-label="Enlarge workflow screenshot: AI Travel Agent">
-            <img src="images/projects/travel-agent.webp" alt="AI Travel Agent workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI Travel Agent</h4>
-            <p>Form-to-itinerary planner: geocodes the destination, pulls weather, writes a personalised plan, saves it to Sheets, emails a PDF and handles change requests by reply.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">Open-Meteo</span><span class="chip">PDF</span><span class="chip">Gmail</span><span class="chip">Sheets</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Travel-Agent-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="business ai">
-          <button class="lab-thumb" type="button" data-full="images/projects/recruitment.webp" data-title="AI Recruitment Automation" aria-label="Enlarge workflow screenshot: AI Recruitment Automation">
-            <img src="images/projects/recruitment.webp" alt="AI Recruitment Automation workflow in n8n" loading="lazy" width="1200" height="520">
+        <article class="lab-card glass spot" data-cat="n8n">
+          <button class="lab-thumb" type="button" data-full="images/projects/recruitment.webp" data-title="AI Recruitment Automation" aria-label="Enlarge screenshot: AI Recruitment Automation">
+            <img src="images/projects/recruitment.webp" alt="AI Recruitment Automation built in n8n" loading="lazy" width="1400" height="700">
             <span class="lab-plat">n8n</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
           <div class="lab-body">
             <h4>AI Recruitment Automation</h4>
-            <p>Triggered by new candidates in Google Sheets: AI screening, JavaScript processing, conditional paths, PDF generation, Gmail outreach and Slack alerts.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">Sheets</span><span class="chip">PDFMonkey</span><span class="chip">Slack</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Recruitment-Automation-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <p>New candidates in Google Sheets are screened by AI, processed with JavaScript and routed by result: PDF generation, Gmail outreach and Slack alerts.</p>
+            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">PDF</span><span class="chip">Slack</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Recruitment-Automation-n8n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
               View on GitHub
             </a>
           </div>
         </article>
-        <article class="lab-card glass spot" data-cat="security">
-          <button class="lab-thumb" type="button" data-full="images/projects/soc-incident-response.webp" data-title="AI SOC Incident Response &amp; Threat Triage" aria-label="Enlarge workflow screenshot: AI SOC Incident Response &amp; Threat Triage">
-            <img src="images/projects/soc-incident-response.webp" alt="AI SOC Incident Response &amp; Threat Triage workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI SOC Incident Response &amp; Threat Triage</h4>
-            <p>Webhook-fed security events are analysed by AI, classified with a Switch and routed to logging, Slack alerts, email and follow-up actions.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">Webhook</span><span class="chip">OpenAI</span><span class="chip">Slack</span><span class="chip">Sheets</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-SOC-Incident-Response-Threat-Triage-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="ai">
-          <button class="lab-thumb" type="button" data-full="images/projects/ai-assistant.webp" data-title="AI Assistant Agent" aria-label="Enlarge workflow screenshot: AI Assistant Agent">
-            <img src="images/projects/ai-assistant.webp" alt="AI Assistant Agent workflow in n8n" loading="lazy" width="1200" height="520">
+        <article class="lab-card glass spot" data-cat="n8n">
+          <button class="lab-thumb" type="button" data-full="images/projects/ai-assistant.webp" data-title="AI Assistant Agent" aria-label="Enlarge screenshot: AI Assistant Agent">
+            <img src="images/projects/ai-assistant.webp" alt="AI Assistant Agent built in n8n" loading="lazy" width="1400" height="700">
             <span class="lab-plat">n8n</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
           <div class="lab-body">
             <h4>AI Assistant Agent</h4>
-            <p>Natural-language requests go to an AI Agent that picks the right tool, across Gmail, Calendar, Drive, Docs, Sheets and Slack.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">AI Agent</span><span class="chip">Gmail</span><span class="chip">Calendar</span><span class="chip">Slack</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/Ai-assistant" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="business monitoring">
-          <button class="lab-thumb" type="button" data-full="images/projects/daily-briefing.webp" data-title="Daily Business Briefing" aria-label="Enlarge workflow screenshot: Daily Business Briefing">
-            <img src="images/projects/daily-briefing.webp" alt="Daily Business Briefing workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>Daily Business Briefing</h4>
-            <p>Runs at 8 AM, gathers sales, support, expense, calendar and unread email data, and posts an executive-style AI summary to Slack.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">Sheets</span><span class="chip">Calendar</span><span class="chip">Slack</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/Daily-Briefing-automation-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="business ai">
-          <button class="lab-thumb" type="button" data-full="images/projects/bi-financial-assistant.webp" data-title="BI &amp; Financial Analysis Assistant" aria-label="Enlarge workflow screenshot: BI &amp; Financial Analysis Assistant">
-            <img src="images/projects/bi-financial-assistant.webp" alt="BI &amp; Financial Analysis Assistant workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>BI &amp; Financial Analysis Assistant</h4>
-            <p>Chat-based assistant that classifies business questions and answers them from sales, expense, employee and project data, no SQL required.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">Chat</span><span class="chip">Analytics</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/Business-Intelligence-Financial-Analysis-Assistant-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="ai business">
-          <button class="lab-thumb" type="button" data-full="images/projects/support-router.webp" data-title="AI Customer Support Router" aria-label="Enlarge workflow screenshot: AI Customer Support Router">
-            <img src="images/projects/support-router.webp" alt="AI Customer Support Router workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI Customer Support Router</h4>
-            <p>Incoming support messages are understood by an AI Agent with memory and logged as structured tickets in Google Sheets for follow-up.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">AI Agent</span><span class="chip">OpenAI</span><span class="chip">Sheets</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Customer-Support-Router-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="ai" data-extra>
-          <button class="lab-thumb" type="button" data-full="images/projects/email-assistant.webp" data-title="AI Email Assistant" aria-label="Enlarge workflow screenshot: AI Email Assistant">
-            <img src="images/projects/email-assistant.webp" alt="AI Email Assistant workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI Email Assistant</h4>
-            <p>Form submissions are analysed by OpenAI, parsed and routed through IF logic to the right Gmail action.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">Gmail</span><span class="chip">IF logic</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Email-Assistant-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="ai" data-extra>
-          <button class="lab-thumb" type="button" data-full="images/projects/github-issue-manager.webp" data-title="AI GitHub Issue Manager" aria-label="Enlarge workflow screenshot: AI GitHub Issue Manager">
-            <img src="images/projects/github-issue-manager.webp" alt="AI GitHub Issue Manager workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI GitHub Issue Manager</h4>
-            <p>GitHub events run through an LLM chain, a JavaScript step updates the issue, and Slack gets notified.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">GitHub</span><span class="chip">OpenAI</span><span class="chip">JavaScript</span><span class="chip">Slack</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Git-Hub-Issue-Manager-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="security" data-extra>
-          <button class="lab-thumb" type="button" data-full="images/projects/phishing-detection.webp" data-title="AI Phishing Detection" aria-label="Enlarge workflow screenshot: AI Phishing Detection">
-            <img src="images/projects/phishing-detection.webp" alt="AI Phishing Detection workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI Phishing Detection</h4>
-            <p>Extracts incoming Gmail messages, scores phishing risk with an LLM, routes by rules and logs every result to Google Sheets.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">Gmail</span><span class="chip">OpenAI</span><span class="chip">Sheets</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Phishing-Detection-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="security" data-extra>
-          <button class="lab-thumb" type="button" data-full="images/projects/url-security-analyzer.webp" data-title="AI URL Security Analyzer" aria-label="Enlarge workflow screenshot: AI URL Security Analyzer">
-            <img src="images/projects/url-security-analyzer.webp" alt="AI URL Security Analyzer workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI URL Security Analyzer</h4>
-            <p>Submits URLs to VirusTotal, waits for analysis and produces a Safe, Suspicious or Malicious AI security report.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">VirusTotal</span><span class="chip">OpenAI</span><span class="chip">Chat</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-URL-Security-Analyzer-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="security" data-extra>
-          <button class="lab-thumb" type="button" data-full="images/projects/password-security-analyzer.webp" data-title="AI Password Security Analyzer" aria-label="Enlarge workflow screenshot: AI Password Security Analyzer">
-            <img src="images/projects/password-security-analyzer.webp" alt="AI Password Security Analyzer workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI Password Security Analyzer</h4>
-            <p>Two-stage LLM chain that scores password strength and returns a structured verdict, risk level and summary.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">LLM Chain</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Password-Security-Analyzer-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="ai" data-extra>
-          <button class="lab-thumb" type="button" data-full="images/projects/medical-triage.webp" data-title="AI Medical Triage &amp; Safety Automation" aria-label="Enlarge workflow screenshot: AI Medical Triage &amp; Safety Automation">
-            <img src="images/projects/medical-triage.webp" alt="AI Medical Triage &amp; Safety Automation workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI Medical Triage &amp; Safety Automation</h4>
-            <p>Safety-first message routing: a red-flag check sends urgent cases down a dedicated path and the rest through structured triage (no diagnosis).</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">IF logic</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Medical-Triage-and-Safety-Automation-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="monitoring" data-extra>
-          <button class="lab-thumb" type="button" data-full="images/projects/weather-alerts.webp" data-title="AI Weather Monitoring &amp; Alerts" aria-label="Enlarge workflow screenshot: AI Weather Monitoring &amp; Alerts">
-            <img src="images/projects/weather-alerts.webp" alt="AI Weather Monitoring &amp; Alerts workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>AI Weather Monitoring &amp; Alerts</h4>
-            <p>Scheduled OpenWeather checks, AI analysis with structured output, Switch routing, Sheets logging and Slack alerts for critical conditions.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">OpenWeather</span><span class="chip">OpenAI</span><span class="chip">Slack</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/AI-Weather-Monitoring-and-Alert-System-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              View on GitHub
-            </a>
-          </div>
-        </article>
-        <article class="lab-card glass spot" data-cat="monitoring" data-extra>
-          <button class="lab-thumb" type="button" data-full="images/projects/btc-price-tracker.webp" data-title="BTC Price Tracker" aria-label="Enlarge workflow screenshot: BTC Price Tracker">
-            <img src="images/projects/btc-price-tracker.webp" alt="BTC Price Tracker workflow in n8n" loading="lazy" width="1200" height="520">
-            <span class="lab-plat">n8n</span>
-            <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-          </button>
-          <div class="lab-body">
-            <h4>BTC Price Tracker</h4>
-            <p>Polls CoinGecko on a schedule, checks conditions and sends Bitcoin price alerts to Slack and Gmail.</p>
-            <div class="chips"><span class="chip">n8n</span><span class="chip">CoinGecko</span><span class="chip">Slack</span><span class="chip">Gmail</span></div>
-            <a class="lab-repo" href="https://github.com/Muhammad6730/BTC-Price-Tracker-n8n" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <p>A natural-language AI agent that picks the right tool for each request across Gmail, Calendar, Drive, Docs, Sheets and Slack.</p>
+            <div class="chips"><span class="chip">n8n</span><span class="chip">AI Agent</span><span class="chip">Google Workspace</span><span class="chip">Slack</span></div>
+            <a class="lab-repo" href="https://github.com/Muhammad6730/Ai-assistant" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
               View on GitHub
             </a>
           </div>
         </article>
       </div>
-      <div class="lab-more"><button type="button" class="btn btn-ghost" id="labMore">Show all 17 workflows</button></div>
+      <div class="lab-more"><a href="https://github.com/Muhammad6730?tab=repositories" target="_blank" rel="noopener" class="btn btn-ghost" id="labMore">More projects on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -1881,26 +1763,19 @@ main,footer,header{position:relative;z-index:2}
   else { var svg = $('#wfSvg'); if (svg && svg.pauseAnimations) svg.pauseAnimations(); $$('svg').forEach(function (v) { if (v.pauseAnimations) v.pauseAnimations(); }); }
 
 
-  /* ---------- Automation Lab: filters, show more, lightbox ---------- */
-  var labCards = $$('.lab-card'), labMore = $('#labMore'), expanded = false, currentFilter = 'all';
-  function renderLab() {
-    var shown = 0;
-    labCards.forEach(function (c) {
-      var match = currentFilter === 'all' || (' ' + c.dataset.cat + ' ').indexOf(' ' + currentFilter + ' ') > -1;
-      var limited = currentFilter === 'all' && !expanded && c.hasAttribute('data-extra');
-      c.hidden = !match || limited;
-      if (!c.hidden) { shown++; c.classList.add('in'); }
-    });
-    labMore.parentNode.hidden = !(currentFilter === 'all' && !expanded);
-  }
+  /* ---------- Automation Lab: platform filters + lightbox ---------- */
+  var labCards = $$('.lab-card');
   $$('.filter').forEach(function (b) {
     b.addEventListener('click', function () {
+      var f = b.dataset.filter;
+      $('#labGrid').classList.toggle('is-all', f === 'all');
       $$('.filter').forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
-      currentFilter = b.dataset.filter; renderLab();
+      labCards.forEach(function (c) {
+        c.hidden = !(f === 'all' || (' ' + c.dataset.cat + ' ').indexOf(' ' + f + ' ') > -1);
+        if (!c.hidden) c.classList.add('in');
+      });
     });
   });
-  labMore.addEventListener('click', function () { expanded = true; renderLab(); });
-  renderLab();
 
   var lb = $('#lightbox'), lbImg = $('#lbImg'), lbTitle = $('#lbTitle');
   $$('.lab-thumb').forEach(function (t) {
