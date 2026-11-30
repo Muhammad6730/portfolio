@@ -539,7 +539,7 @@ main,footer,header{position:relative;z-index:2}
 .lab-card:hover{transform:translateY(-6px)}
 .lab-card[hidden]{display:none}
 .lab-thumb{position:relative;display:block;margin:10px 10px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#1a1a1a;aspect-ratio:2/1;cursor:zoom-in;padding:0}
-.lab-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .8s var(--ease)}
+.lab-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--ease)}
 .lab-card:hover .lab-thumb img{transform:scale(1.04)}
 .lab-plat{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;font-family:var(--font-mono);font-size:.7rem;background:rgba(5,7,13,.8);border:1px solid rgba(var(--accent-rgb),.4);color:var(--accent);backdrop-filter:blur(6px)}
 .lab-zoom{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(5,7,13,.8);border:1px solid var(--border-2);color:#fff;opacity:0;transform:translateY(6px);transition:all .4s var(--ease)}
@@ -554,17 +554,28 @@ main,footer,header{position:relative;z-index:2}
 .lab-repo svg{width:16px;height:16px}
 .lab-repo:hover{text-decoration:underline;text-underline-offset:4px}
 .lab-more{text-align:center;margin-top:32px}
+.lab-count{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:600;color:#fff;background:rgba(5,7,13,.82);border:1px solid var(--border-2);backdrop-filter:blur(6px)}
+.lab-count svg{width:13px;height:13px;color:var(--accent)}
+.lightbox .lb-stage{position:relative;background:#111}
+.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--border-2);background:rgba(5,7,13,.75);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.lightbox .lb-nav:hover{border-color:var(--accent);color:var(--accent)}
+.lightbox .lb-nav svg{width:20px;height:20px}
+.lightbox .lb-prev{left:12px}.lightbox .lb-next{right:12px}
+.lightbox .lb-nav[hidden]{display:none}
+.lightbox .lb-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lightbox .lb-meta small{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);font-weight:400}
+.lightbox .lb-dots{display:flex;gap:6px;justify-content:center;padding:10px;background:rgba(13,18,32,.95)}
+.lightbox .lb-dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--border-2);cursor:pointer;padding:0}
+.lightbox .lb-dots button.on{background:var(--accent)}
 .lab-grid{grid-auto-flow:dense}
-@media (min-width:1081px){
-  .lab-grid.is-all .lab-card.feature{grid-column:span 2}
-  .lab-grid.is-all .lab-card.feature .lab-thumb{aspect-ratio:2.6/1}
-}
+
 .lab-more[hidden]{display:none}
 /* Lightbox */
 .lightbox{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%;color:var(--text)}
 .lightbox::backdrop{background:rgba(3,5,10,.85);backdrop-filter:blur(6px)}
 .lightbox figure{border-radius:18px;overflow:hidden;border:1px solid var(--border-2);background:#111}
-.lightbox img{width:100%;height:auto}
+.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:78vh;margin:0 auto;object-fit:contain;image-rendering:auto}
+.lightbox .lb-stage{min-height:240px;display:flex;align-items:center;justify-content:center}
 .lightbox figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-family:var(--font-head);font-weight:600;background:rgba(13,18,32,.95)}
 .lightbox .lb-close{width:38px;height:38px;border-radius:10px;border:1px solid var(--border-2);background:rgba(255,255,255,.05);cursor:pointer;font-size:1.2rem;line-height:1}
 .lightbox .lb-close:hover{border-color:var(--accent);color:var(--accent)}
@@ -1288,9 +1299,10 @@ main,footer,header{position:relative;z-index:2}
       </div>
       <div class="lab-grid is-all" id="labGrid">
         <article class="lab-card glass spot feature" data-cat="ghl">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-aesthetic-clinic.png" data-title="AI-Powered Aesthetic Clinic CRM" aria-label="Enlarge screenshot: AI-Powered Aesthetic Clinic CRM">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-aesthetic-clinic.png" data-gallery='[{"src": "images/projects/gallery/ghl-aesthetic-clinic/01-ai-voice-receptionist.png", "cap": "AI voice receptionist (inbound calls)"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/02-conversation-ai-booking.png", "cap": "Conversation AI: capture info and book appointments"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/03-sms-ai-agent.png", "cap": "SMS AI agent: virtual patient coordinator"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/04-ai-call-scoring.png", "cap": "AI call scoring: Hot / Warm / Cold"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/05-ai-lead-qualification-nurture.png", "cap": "AI lead qualification + multi-branch nurture"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/06-patient-journey-workflows.png", "cap": "Patient-journey workflow system"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/07-new-lead-instant-response.png", "cap": "New lead instant response"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/08-no-show-recovery.png", "cap": "No-show recovery"}]' data-title="AI-Powered Aesthetic Clinic CRM" aria-label="Enlarge screenshot: AI-Powered Aesthetic Clinic CRM">
             <img src="images/projects/ghl-aesthetic-clinic.png" alt="AI-Powered Aesthetic Clinic CRM built in GoHighLevel" loading="lazy" width="1400" height="700">
             <span class="lab-plat">GoHighLevel</span>
+            <span class="lab-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>8 screenshots</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
           <div class="lab-body">
@@ -1303,9 +1315,10 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="ghl">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-home-services.png" data-title="Home Services Funnel + Smart Scheduling" aria-label="Enlarge screenshot: Home Services Funnel + Smart Scheduling">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-home-services.png" data-gallery='[{"src": "images/projects/gallery/ghl-home-services/01-sms-scheduling-persistence.png", "cap": "SMS scheduling persistence (lead did not book)"}, {"src": "images/projects/gallery/ghl-home-services/02-survey-funnel-meta-capi.png", "cap": "Survey funnel \u2192 Meta Conversion API \u2192 contractor alert"}, {"src": "images/projects/gallery/ghl-home-services/03-new-appointment.png", "cap": "New appointment workflow"}, {"src": "images/projects/gallery/ghl-home-services/04-onsite-inspection.png", "cap": "Onsite inspection confirmed"}, {"src": "images/projects/gallery/ghl-home-services/05-inspection-requested.png", "cap": "Inspection requested"}, {"src": "images/projects/gallery/ghl-home-services/06-pipeline-dashboard.png", "cap": "Pipeline dashboard"}]' data-title="Home Services Funnel + Smart Scheduling" aria-label="Enlarge screenshot: Home Services Funnel + Smart Scheduling">
             <img src="images/projects/ghl-home-services.png" alt="Home Services Funnel + Smart Scheduling built in GoHighLevel" loading="lazy" width="1400" height="700">
             <span class="lab-plat">GoHighLevel</span>
+            <span class="lab-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>6 screenshots</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
           <div class="lab-body">
@@ -1318,9 +1331,10 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="ghl">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-auto-detailing.png" data-title="Auto Detailing CRM + Bilingual Messenger" aria-label="Enlarge screenshot: Auto Detailing CRM + Bilingual Messenger">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-auto-detailing.png" data-gallery='[{"src": "images/projects/gallery/ghl-auto-detailing/01-pipeline-workflows.png", "cap": "Pipeline lifecycle workflows (15,000+ contacts)"}, {"src": "images/projects/gallery/ghl-auto-detailing/02-new-contact-to-opportunity.png", "cap": "New contact \u2192 new opportunity (advanced builder)"}, {"src": "images/projects/gallery/ghl-auto-detailing/03-bilingual-messenger-automation.png", "cap": "Master Messenger automation (French)"}, {"src": "images/projects/gallery/ghl-auto-detailing/04-cancelled-booking.png", "cap": "Cancelled booking workflow"}, {"src": "images/projects/gallery/ghl-auto-detailing/05-lost-opportunity.png", "cap": "Lost opportunity workflow"}]' data-title="Auto Detailing CRM + Bilingual Messenger" aria-label="Enlarge screenshot: Auto Detailing CRM + Bilingual Messenger">
             <img src="images/projects/ghl-auto-detailing.png" alt="Auto Detailing CRM + Bilingual Messenger built in GoHighLevel" loading="lazy" width="1400" height="700">
             <span class="lab-plat">GoHighLevel</span>
+            <span class="lab-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5 screenshots</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
           <div class="lab-body">
@@ -1333,9 +1347,10 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="ghl">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-n8n-integrations.png" data-title="GoHighLevel + n8n API Integrations" aria-label="Enlarge screenshot: GoHighLevel + n8n API Integrations">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-n8n-integrations.png" data-gallery='[{"src": "images/projects/gallery/ghl-n8n-integrations/01-n8n-lead-intake-receiver.png", "cap": "n8n \u2192 GHL lead intake receiver"}, {"src": "images/projects/gallery/ghl-n8n-integrations/02-woocommerce-to-ghl-sync.png", "cap": "WooCommerce \u2192 GHL contact sync (n8n)"}, {"src": "images/projects/gallery/ghl-n8n-integrations/03-multi-source-n8n-workflow.png", "cap": "Multi-source n8n workflow"}, {"src": "images/projects/gallery/ghl-n8n-integrations/04-won-deal-ops-handoff.png", "cap": "Won deal \u2192 operations handoff"}, {"src": "images/projects/gallery/ghl-n8n-integrations/05-lovable-to-ghl-webhook-sync.png", "cap": "Lovable app \u2192 GHL webhook sync"}, {"src": "images/projects/gallery/ghl-n8n-integrations/06-integration-workflows.png", "cap": "Integration workflows in GHL"}]' data-title="GoHighLevel + n8n API Integrations" aria-label="Enlarge screenshot: GoHighLevel + n8n API Integrations">
             <img src="images/projects/ghl-n8n-integrations.png" alt="GoHighLevel + n8n API Integrations built in GHL + n8n" loading="lazy" width="1400" height="700">
             <span class="lab-plat">GHL + n8n</span>
+            <span class="lab-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>6 screenshots</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
           <div class="lab-body">
@@ -1582,10 +1597,15 @@ main,footer,header{position:relative;z-index:2}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<dialog class="lightbox" id="lightbox" aria-label="Workflow screenshot">
+<dialog class="lightbox" id="lightbox" aria-label="Project screenshots">
   <figure>
-    <figcaption><span id="lbTitle"></span><button class="lb-close" type="button" id="lbClose" aria-label="Close">×</button></figcaption>
-    <img id="lbImg" alt="">
+    <figcaption><span class="lb-meta"><span id="lbTitle"></span><small id="lbCap"></small></span><button class="lb-close" type="button" id="lbClose" aria-label="Close">×</button></figcaption>
+    <div class="lb-stage">
+      <img id="lbImg" alt="">
+      <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="lb-dots" id="lbDots"></div>
   </figure>
 </dialog>
 
@@ -1777,12 +1797,36 @@ main,footer,header{position:relative;z-index:2}
     });
   });
 
-  var lb = $('#lightbox'), lbImg = $('#lbImg'), lbTitle = $('#lbTitle');
+  var lb = $('#lightbox'), lbImg = $('#lbImg'), lbTitle = $('#lbTitle'), lbCap = $('#lbCap'),
+      lbPrev = $('#lbPrev'), lbNext = $('#lbNext'), lbDots = $('#lbDots'), gal = [], gi = 0;
+  function showSlide(i) {
+    gi = (i + gal.length) % gal.length;
+    lbImg.src = gal[gi].src; lbImg.alt = gal[gi].cap;
+    lbCap.textContent = gal.length > 1 ? (gi + 1) + ' / ' + gal.length + ' · ' + gal[gi].cap : '';
+    $$('button', lbDots).forEach(function (d, n) { d.classList.toggle('on', n === gi); });
+  }
   $$('.lab-thumb').forEach(function (t) {
     t.addEventListener('click', function () {
-      lbImg.src = t.dataset.full; lbImg.alt = t.dataset.title + ' workflow screenshot'; lbTitle.textContent = t.dataset.title;
-      if (lb.showModal) lb.showModal(); else window.open(t.dataset.full, '_blank');
+      gal = t.dataset.gallery ? JSON.parse(t.dataset.gallery) : [{ src: t.dataset.full, cap: t.dataset.title }];
+      lbTitle.textContent = t.dataset.title;
+      var multi = gal.length > 1;
+      lbPrev.hidden = lbNext.hidden = !multi;
+      lbDots.innerHTML = '';
+      lbDots.hidden = !multi;
+      if (multi) gal.forEach(function (_, n) {
+        var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Screenshot ' + (n + 1));
+        d.addEventListener('click', function () { showSlide(n); }); lbDots.appendChild(d);
+      });
+      showSlide(0);
+      if (lb.showModal) lb.showModal(); else window.open(gal[0].src, '_blank');
     });
+  });
+  lbPrev.addEventListener('click', function () { showSlide(gi - 1); });
+  lbNext.addEventListener('click', function () { showSlide(gi + 1); });
+  lb.addEventListener('keydown', function (e) {
+    if (gal.length < 2) return;
+    if (e.key === 'ArrowRight') showSlide(gi + 1);
+    if (e.key === 'ArrowLeft') showSlide(gi - 1);
   });
   $('#lbClose').addEventListener('click', function () { lb.close(); });
   lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
