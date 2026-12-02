@@ -34,7 +34,7 @@
   "@type": "Person",
   "name": "Muhammad",
   "jobTitle": "Full Stack Developer & Automation Specialist",
-  "email": "mailto:muhammadseo6730@gmail.com",
+  "email": "mailto:muhammadrajputt2@gmail.com",
   "url": "https://muhammad.technestnova.com/",
   "address": { "@type": "PostalAddress", "addressLocality": "Bahawalpur", "addressCountry": "PK" },
   "alumniOf": "Islamia University Bahawalpur",
@@ -564,6 +564,8 @@ main,footer,header{position:relative;z-index:2}
 .lightbox .lb-nav[hidden]{display:none}
 .lightbox .lb-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
 .lightbox .lb-meta small{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);font-weight:400}
+.lightbox .lb-desc{margin:0;padding:14px 18px;font-size:.92rem;line-height:1.6;color:#c9d2e3;background:rgba(13,18,32,.95);border-top:1px solid var(--border)}
+.lightbox .lb-desc:empty{display:none}
 .lightbox .lb-dots{display:flex;gap:6px;justify-content:center;padding:10px;background:rgba(13,18,32,.95)}
 .lightbox .lb-dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--border-2);cursor:pointer;padding:0}
 .lightbox .lb-dots button.on{background:var(--accent)}
@@ -574,8 +576,14 @@ main,footer,header{position:relative;z-index:2}
 .lightbox{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%;color:var(--text)}
 .lightbox::backdrop{background:rgba(3,5,10,.85);backdrop-filter:blur(6px)}
 .lightbox figure{border-radius:18px;overflow:hidden;border:1px solid var(--border-2);background:#111}
-.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:78vh;margin:0 auto;object-fit:contain;image-rendering:auto}
+.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:64vh;margin:0 auto;object-fit:contain;image-rendering:auto}
 .lightbox .lb-stage{min-height:240px;display:flex;align-items:center;justify-content:center}
+.lightbox #lbImg{cursor:zoom-in}
+.lightbox .lb-scroll{width:100%;display:flex;align-items:center;justify-content:center}
+.lightbox .lb-stage.zoomed .lb-scroll{display:block;max-height:64vh;overflow:auto}
+.lightbox .lb-stage.zoomed #lbImg{max-width:none;max-height:none;width:auto;cursor:zoom-out;margin:0}
+.lightbox .lb-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:5px 12px;border-radius:999px;font-size:.75rem;color:#fff;background:rgba(5,7,13,.8);border:1px solid var(--border-2);pointer-events:none}
+.lightbox .lb-stage.zoomed .lb-hint{display:none}
 .lightbox figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-family:var(--font-head);font-weight:600;background:rgba(13,18,32,.95)}
 .lightbox .lb-close{width:38px;height:38px;border-radius:10px;border:1px solid var(--border-2);background:rgba(255,255,255,.05);cursor:pointer;font-size:1.2rem;line-height:1}
 .lightbox .lb-close:hover{border-color:var(--accent);color:var(--accent)}
@@ -1299,7 +1307,7 @@ main,footer,header{position:relative;z-index:2}
       </div>
       <div class="lab-grid is-all" id="labGrid">
         <article class="lab-card glass spot feature" data-cat="ghl">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-aesthetic-clinic.png" data-gallery='[{"src": "images/projects/gallery/ghl-aesthetic-clinic/01-ai-voice-receptionist.png", "cap": "AI voice receptionist (inbound calls)"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/02-conversation-ai-booking.png", "cap": "Conversation AI: capture info and book appointments"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/03-sms-ai-agent.png", "cap": "SMS AI agent: virtual patient coordinator"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/04-ai-call-scoring.png", "cap": "AI call scoring: Hot / Warm / Cold"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/05-ai-lead-qualification-nurture.png", "cap": "AI lead qualification + multi-branch nurture"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/06-patient-journey-workflows.png", "cap": "Patient-journey workflow system"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/07-new-lead-instant-response.png", "cap": "New lead instant response"}, {"src": "images/projects/gallery/ghl-aesthetic-clinic/08-no-show-recovery.png", "cap": "No-show recovery"}]' data-title="AI-Powered Aesthetic Clinic CRM" aria-label="Enlarge screenshot: AI-Powered Aesthetic Clinic CRM">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-aesthetic-clinic.png" data-gallery='[{&quot;src&quot;: &quot;images/projects/gallery/ghl-aesthetic-clinic/01-ai-voice-receptionist.png&quot;, &quot;cap&quot;: &quot;AI voice receptionist (inbound calls)&quot;, &quot;desc&quot;: &quot;An inbound AI Voice Agent answers every call as the clinic&#x27;s virtual receptionist. I wrote its script: greet warmly, confirm the caller&#x27;s name, answer questions, never give medical advice, offer appointments and transfer urgent calls. An AI check then routes each call by intent: book, pricing, emergency, cancel or reschedule.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-aesthetic-clinic/03-sms-ai-agent.png&quot;, &quot;cap&quot;: &quot;SMS AI agent: virtual patient coordinator&quot;, &quot;desc&quot;: &quot;When a patient replies by SMS, an AI Agent acts as the clinic&#x27;s virtual patient coordinator. It answers treatment questions from the clinic&#x27;s knowledge base, qualifies the patient and guides them to book a consultation.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-aesthetic-clinic/07-new-lead-instant-response.png&quot;, &quot;cap&quot;: &quot;New lead instant response&quot;, &quot;desc&quot;: &quot;Facebook lead forms, website forms and new bookings all feed one workflow that creates or updates the opportunity and texts the lead straight away.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-aesthetic-clinic/06-patient-journey-workflows.png&quot;, &quot;cap&quot;: &quot;Patient-journey workflow system&quot;, &quot;desc&quot;: &quot;The clinic&#x27;s numbered workflow system covering the whole patient journey: new-lead instant response, consultation confirmation, appointment reminders, cancellations, no-show recovery and long-term nurture.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-aesthetic-clinic/04-ai-call-scoring.png&quot;, &quot;cap&quot;: &quot;AI call scoring: Hot / Warm / Cold&quot;, &quot;desc&quot;: &quot;After every voice-AI call, the transcript triggers this workflow. The call data goes out by webhook, the lead is scored, and Hot, Warm or Cold branches notify the team and update the opportunity in the pipeline.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-aesthetic-clinic/02-conversation-ai-booking.png&quot;, &quot;cap&quot;: &quot;Conversation AI: capture info and book appointments&quot;, &quot;desc&quot;: &quot;When a chat starts, Conversation AI sends a message, captures the patient&#x27;s details and books the appointment. The flow then splits into &#x27;Appointment Booked&#x27; and &#x27;Not Booked&#x27; so every patient gets the right follow-up.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-aesthetic-clinic/05-ai-lead-qualification-nurture.png&quot;, &quot;cap&quot;: &quot;AI lead qualification + multi-branch nurture&quot;, &quot;desc&quot;: &quot;New leads are scored by AI, then routed by score into separate nurture branches, each with its own tags, SMS, emails and timed waits.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-aesthetic-clinic/08-no-show-recovery.png&quot;, &quot;cap&quot;: &quot;No-show recovery&quot;, &quot;desc&quot;: &quot;When a patient misses an appointment, they get an SMS and an email, then a wait and a condition check. Patients who still haven&#x27;t rebooked get further follow-up automatically.&quot;}]' data-title="AI-Powered Aesthetic Clinic CRM" aria-label="Enlarge screenshot: AI-Powered Aesthetic Clinic CRM">
             <img src="images/projects/ghl-aesthetic-clinic.png" alt="AI-Powered Aesthetic Clinic CRM built in GoHighLevel" loading="lazy" width="1400" height="700">
             <span class="lab-plat">GoHighLevel</span>
             <span class="lab-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>8 screenshots</span>
@@ -1315,7 +1323,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="ghl">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-home-services.png" data-gallery='[{"src": "images/projects/gallery/ghl-home-services/01-sms-scheduling-persistence.png", "cap": "SMS scheduling persistence (lead did not book)"}, {"src": "images/projects/gallery/ghl-home-services/02-survey-funnel-meta-capi.png", "cap": "Survey funnel \u2192 Meta Conversion API \u2192 contractor alert"}, {"src": "images/projects/gallery/ghl-home-services/03-new-appointment.png", "cap": "New appointment workflow"}, {"src": "images/projects/gallery/ghl-home-services/04-onsite-inspection.png", "cap": "Onsite inspection confirmed"}, {"src": "images/projects/gallery/ghl-home-services/05-inspection-requested.png", "cap": "Inspection requested"}, {"src": "images/projects/gallery/ghl-home-services/06-pipeline-dashboard.png", "cap": "Pipeline dashboard"}]' data-title="Home Services Funnel + Smart Scheduling" aria-label="Enlarge screenshot: Home Services Funnel + Smart Scheduling">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-home-services.png" data-gallery='[{&quot;src&quot;: &quot;images/projects/gallery/ghl-home-services/06-pipeline-dashboard.png&quot;, &quot;cap&quot;: &quot;Pipeline dashboard&quot;, &quot;desc&quot;: &quot;Pipeline dashboard showing opportunity status, pipeline value and conversion rate in one place.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-home-services/01-sms-scheduling-persistence.png&quot;, &quot;cap&quot;: &quot;SMS scheduling persistence (lead did not book)&quot;, &quot;desc&quot;: &quot;For leads who filled in the survey but didn&#x27;t book. After a wait, the workflow checks for an appointment and branches by tag. Leads who haven&#x27;t booked get repeated SMS reminders with the booking link, and the reminders stop as soon as they book.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-home-services/02-survey-funnel-meta-capi.png&quot;, &quot;cap&quot;: &quot;Survey funnel → Meta Conversion API → contractor alert&quot;, &quot;desc&quot;: &quot;When a lead submits the funnel survey, the conversion is sent to Meta&#x27;s Conversion API for accurate ad tracking, and the contractor gets an instant email alert.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-home-services/03-new-appointment.png&quot;, &quot;cap&quot;: &quot;New appointment workflow&quot;, &quot;desc&quot;: &quot;When an appointment is booked: send the event to Meta Conversion API, tag the contact and text the contractor.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-home-services/04-onsite-inspection.png&quot;, &quot;cap&quot;: &quot;Onsite inspection confirmed&quot;, &quot;desc&quot;: &quot;When an onsite inspection is confirmed: remove the lead from the follow-up workflow, move them to &#x27;Prospect Scheduled&#x27;, tag them, send email and SMS confirmations, and remind them before the visit.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-home-services/05-inspection-requested.png&quot;, &quot;cap&quot;: &quot;Inspection requested&quot;, &quot;desc&quot;: &quot;When a lead requests an inspection: remove them from other workflows and add an &#x27;Appointment Requested&#x27; tag so the right follow-up starts.&quot;}]' data-title="Home Services Funnel + Smart Scheduling" aria-label="Enlarge screenshot: Home Services Funnel + Smart Scheduling">
             <img src="images/projects/ghl-home-services.png" alt="Home Services Funnel + Smart Scheduling built in GoHighLevel" loading="lazy" width="1400" height="700">
             <span class="lab-plat">GoHighLevel</span>
             <span class="lab-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>6 screenshots</span>
@@ -1331,7 +1339,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="ghl">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-auto-detailing.png" data-gallery='[{"src": "images/projects/gallery/ghl-auto-detailing/01-pipeline-workflows.png", "cap": "Pipeline lifecycle workflows (15,000+ contacts)"}, {"src": "images/projects/gallery/ghl-auto-detailing/02-new-contact-to-opportunity.png", "cap": "New contact \u2192 new opportunity (advanced builder)"}, {"src": "images/projects/gallery/ghl-auto-detailing/03-bilingual-messenger-automation.png", "cap": "Master Messenger automation (French)"}, {"src": "images/projects/gallery/ghl-auto-detailing/04-cancelled-booking.png", "cap": "Cancelled booking workflow"}, {"src": "images/projects/gallery/ghl-auto-detailing/05-lost-opportunity.png", "cap": "Lost opportunity workflow"}]' data-title="Auto Detailing CRM + Bilingual Messenger" aria-label="Enlarge screenshot: Auto Detailing CRM + Bilingual Messenger">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-auto-detailing.png" data-gallery='[{&quot;src&quot;: &quot;images/projects/gallery/ghl-auto-detailing/01-pipeline-workflows.png&quot;, &quot;cap&quot;: &quot;Pipeline lifecycle workflows (15,000+ contacts)&quot;, &quot;desc&quot;: &quot;The live workflow list. &#x27;New Contact = New Opportunity&#x27; alone has processed 15,112 contacts. The others handle bookings, payments, support, spam, cancellations and lost deals.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-auto-detailing/02-new-contact-to-opportunity.png&quot;, &quot;cap&quot;: &quot;New contact → new opportunity (advanced builder)&quot;, &quot;desc&quot;: &quot;Leads from many sources flow into one workflow that creates the opportunity in the right pipeline stage, then runs tagging, notifications and assignment for each path.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-auto-detailing/03-bilingual-messenger-automation.png&quot;, &quot;cap&quot;: &quot;Master Messenger automation (French)&quot;, &quot;desc&quot;: &quot;The French version of the master Messenger automation: a large conversation tree that answers questions, qualifies the customer and guides them to book. An English version runs alongside it.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-auto-detailing/04-cancelled-booking.png&quot;, &quot;cap&quot;: &quot;Cancelled booking workflow&quot;, &quot;desc&quot;: &quot;When a booking is cancelled (by tag or stage change): remove the contact from active workflows, create a task, notify the team, update the opportunity and clean up tags.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-auto-detailing/05-lost-opportunity.png&quot;, &quot;cap&quot;: &quot;Lost opportunity workflow&quot;, &quot;desc&quot;: &quot;When an opportunity is created, changed or moved to &#x27;Lost&#x27;: update the opportunity, remove tags and take the contact out of active workflows.&quot;}]' data-title="Auto Detailing CRM + Bilingual Messenger" aria-label="Enlarge screenshot: Auto Detailing CRM + Bilingual Messenger">
             <img src="images/projects/ghl-auto-detailing.png" alt="Auto Detailing CRM + Bilingual Messenger built in GoHighLevel" loading="lazy" width="1400" height="700">
             <span class="lab-plat">GoHighLevel</span>
             <span class="lab-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5 screenshots</span>
@@ -1347,7 +1355,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="ghl">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-n8n-integrations.png" data-gallery='[{"src": "images/projects/gallery/ghl-n8n-integrations/01-n8n-lead-intake-receiver.png", "cap": "n8n \u2192 GHL lead intake receiver"}, {"src": "images/projects/gallery/ghl-n8n-integrations/02-woocommerce-to-ghl-sync.png", "cap": "WooCommerce \u2192 GHL contact sync (n8n)"}, {"src": "images/projects/gallery/ghl-n8n-integrations/03-multi-source-n8n-workflow.png", "cap": "Multi-source n8n workflow"}, {"src": "images/projects/gallery/ghl-n8n-integrations/04-won-deal-ops-handoff.png", "cap": "Won deal \u2192 operations handoff"}, {"src": "images/projects/gallery/ghl-n8n-integrations/05-lovable-to-ghl-webhook-sync.png", "cap": "Lovable app \u2192 GHL webhook sync"}, {"src": "images/projects/gallery/ghl-n8n-integrations/06-integration-workflows.png", "cap": "Integration workflows in GHL"}]' data-title="GoHighLevel + n8n API Integrations" aria-label="Enlarge screenshot: GoHighLevel + n8n API Integrations">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/ghl-n8n-integrations.png" data-gallery='[{&quot;src&quot;: &quot;images/projects/gallery/ghl-n8n-integrations/02-woocommerce-to-ghl-sync.png&quot;, &quot;cap&quot;: &quot;WooCommerce → GHL contact sync (n8n)&quot;, &quot;desc&quot;: &quot;In n8n, a WooCommerce trigger fires on each new order, and an HTTP request to the GHL API adds or updates the customer as a GHL contact.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-n8n-integrations/03-multi-source-n8n-workflow.png&quot;, &quot;cap&quot;: &quot;Multi-source n8n workflow&quot;, &quot;desc&quot;: &quot;An n8n workflow that combines Airtable and webhook triggers with stage checks, record lookups, AI steps, a JavaScript code step and a final HTTP request.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-n8n-integrations/01-n8n-lead-intake-receiver.png&quot;, &quot;cap&quot;: &quot;n8n → GHL lead intake receiver&quot;, &quot;desc&quot;: &quot;GHL receives leads from n8n by inbound webhook, creates or updates the contact, tags it and routes it by lead type. Each branch updates fields, assigns a user, creates the opportunity and sends a webhook back to n8n.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-n8n-integrations/04-won-deal-ops-handoff.png&quot;, &quot;cap&quot;: &quot;Won deal → operations handoff&quot;, &quot;desc&quot;: &quot;When a deal moves to Closed Won: remove the contact from sales workflows, tag them, update the opportunity, send a welcome email and an internal notification, then hand the deal to n8n by webhook.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-n8n-integrations/05-lovable-to-ghl-webhook-sync.png&quot;, &quot;cap&quot;: &quot;Lovable app → GHL webhook sync&quot;, &quot;desc&quot;: &quot;Sign-ups from a landing page built in Lovable arrive by webhook. GHL creates the contact and the opportunity, adds tags and emails the team the lead&#x27;s details.&quot;}, {&quot;src&quot;: &quot;images/projects/gallery/ghl-n8n-integrations/06-integration-workflows.png&quot;, &quot;cap&quot;: &quot;Integration workflows in GHL&quot;, &quot;desc&quot;: &quot;Integration workflows inside GHL: Notion sync, n8n lead intake, outreach, stop-outreach logic, review requests and a weekly ops health review.&quot;}]' data-title="GoHighLevel + n8n API Integrations" aria-label="Enlarge screenshot: GoHighLevel + n8n API Integrations">
             <img src="images/projects/ghl-n8n-integrations.png" alt="GoHighLevel + n8n API Integrations built in GHL + n8n" loading="lazy" width="1400" height="700">
             <span class="lab-plat">GHL + n8n</span>
             <span class="lab-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>6 screenshots</span>
@@ -1363,7 +1371,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot feature" data-cat="make">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/make-lead-qualification.png" data-title="AI Lead Qualification &amp; Smart CRM Routing" aria-label="Enlarge screenshot: AI Lead Qualification &amp; Smart CRM Routing">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/make-lead-qualification.png" data-title="AI Lead Qualification &amp; Smart CRM Routing" data-gallery='[{&quot;src&quot;: &quot;images/projects/full/make-lead-qualification.png&quot;, &quot;cap&quot;: &quot;AI Lead Qualification &amp; Smart CRM Routing&quot;, &quot;desc&quot;: &quot;Gmail watches for new lead emails. Gemini AI qualifies each lead, the JSON is parsed and the contact is upserted in HubSpot. A router sends HOT leads to a task plus Gmail and Slack alerts, WARM leads to a task, a one-day wait and a follow-up email, and COLD leads to a contact update and a Google Sheets log.&quot;}]' aria-label="Enlarge screenshot: AI Lead Qualification &amp; Smart CRM Routing">
             <img src="images/projects/make-lead-qualification.webp" alt="AI Lead Qualification &amp; Smart CRM Routing built in Make.com" loading="lazy" width="1400" height="700">
             <span class="lab-plat">Make.com</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
@@ -1378,7 +1386,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="make">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/make-purchase-fraud.png" data-title="AI Purchase Approval &amp; Fraud Detection" aria-label="Enlarge screenshot: AI Purchase Approval &amp; Fraud Detection">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/make-purchase-fraud.png" data-title="AI Purchase Approval &amp; Fraud Detection" data-gallery='[{&quot;src&quot;: &quot;images/projects/full/make-purchase-fraud.png&quot;, &quot;cap&quot;: &quot;AI Purchase Approval &amp; Fraud Detection&quot;, &quot;desc&quot;: &quot;A purchase request from a Google Form is found in Sheets and marked &#x27;processing&#x27;. Gemini classifies it, and a router sends it to Auto-Approve, Manager, Finance or Fraud Review. Each route posts to Slack, emails the right person and updates the sheet.&quot;}]' aria-label="Enlarge screenshot: AI Purchase Approval &amp; Fraud Detection">
             <img src="images/projects/make-purchase-fraud.webp" alt="AI Purchase Approval &amp; Fraud Detection built in Make.com" loading="lazy" width="1400" height="700">
             <span class="lab-plat">Make.com</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
@@ -1393,7 +1401,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="make">
-          <button class="lab-thumb" type="button" data-full="images/projects/full/make-content-review.png" data-title="Content Review + Slack Approval" aria-label="Enlarge screenshot: Content Review + Slack Approval">
+          <button class="lab-thumb" type="button" data-full="images/projects/full/make-content-review.png" data-title="Content Review + Slack Approval" data-gallery='[{&quot;src&quot;: &quot;images/projects/full/make-content-review.png&quot;, &quot;cap&quot;: &quot;Content Review + Slack Approval&quot;, &quot;desc&quot;: &quot;A webhook receives new content. Submissions are logged in Airtable and checked by AI. Good drafts go to Slack for approval; drafts that need work go back to the editor and are marked &#x27;Needs Fix&#x27;. A second route handles rejections and returns a webhook response.&quot;}]' aria-label="Enlarge screenshot: Content Review + Slack Approval">
             <img src="images/projects/make-content-review.webp" alt="Content Review + Slack Approval built in Make.com" loading="lazy" width="1400" height="700">
             <span class="lab-plat">Make.com</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
@@ -1408,7 +1416,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="n8n">
-          <button class="lab-thumb" type="button" data-full="images/projects/client-onboarding.webp" data-title="AI Client Onboarding &amp; Documents" aria-label="Enlarge screenshot: AI Client Onboarding &amp; Documents">
+          <button class="lab-thumb" type="button" data-full="images/projects/client-onboarding.webp" data-title="AI Client Onboarding &amp; Documents" data-gallery='[{&quot;src&quot;: &quot;images/projects/client-onboarding.webp&quot;, &quot;cap&quot;: &quot;AI Client Onboarding &amp; Documents&quot;, &quot;desc&quot;: &quot;Reads incoming client emails, extracts business details with Gemini, creates a client folder in Google Drive, and generates a client profile, a call guide and a readiness diagnostic.&quot;}]' aria-label="Enlarge screenshot: AI Client Onboarding &amp; Documents">
             <img src="images/projects/client-onboarding.webp" alt="AI Client Onboarding &amp; Documents built in n8n" loading="lazy" width="1400" height="700">
             <span class="lab-plat">n8n</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
@@ -1423,7 +1431,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="n8n">
-          <button class="lab-thumb" type="button" data-full="images/projects/recruitment.webp" data-title="AI Recruitment Automation" aria-label="Enlarge screenshot: AI Recruitment Automation">
+          <button class="lab-thumb" type="button" data-full="images/projects/recruitment.webp" data-title="AI Recruitment Automation" data-gallery='[{&quot;src&quot;: &quot;images/projects/recruitment.webp&quot;, &quot;cap&quot;: &quot;AI Recruitment Automation&quot;, &quot;desc&quot;: &quot;Triggered by new candidates in Google Sheets. AI screens each candidate, a JavaScript step processes the results, and conditional paths generate PDFs, send Gmail outreach and alert the team in Slack.&quot;}]' aria-label="Enlarge screenshot: AI Recruitment Automation">
             <img src="images/projects/recruitment.webp" alt="AI Recruitment Automation built in n8n" loading="lazy" width="1400" height="700">
             <span class="lab-plat">n8n</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
@@ -1438,7 +1446,7 @@ main,footer,header{position:relative;z-index:2}
           </div>
         </article>
         <article class="lab-card glass spot" data-cat="n8n">
-          <button class="lab-thumb" type="button" data-full="images/projects/ai-assistant.webp" data-title="AI Assistant Agent" aria-label="Enlarge screenshot: AI Assistant Agent">
+          <button class="lab-thumb" type="button" data-full="images/projects/ai-assistant.webp" data-title="AI Assistant Agent" data-gallery='[{&quot;src&quot;: &quot;images/projects/ai-assistant.webp&quot;, &quot;cap&quot;: &quot;AI Assistant Agent&quot;, &quot;desc&quot;: &quot;A user sends a request in plain language. The AI Agent decides which tool to use (Gmail, Google Calendar, Drive, Docs, Sheets or Slack) and completes the task.&quot;}]' aria-label="Enlarge screenshot: AI Assistant Agent">
             <img src="images/projects/ai-assistant.webp" alt="AI Assistant Agent built in n8n" loading="lazy" width="1400" height="700">
             <span class="lab-plat">n8n</span>
             <span class="lab-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
@@ -1518,7 +1526,7 @@ main,footer,header{position:relative;z-index:2}
       <div class="contact-card glass reveal">
         <div class="c-row">
           <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></svg></span>
-          <div class="grow"><small>Email</small><a href="mailto:muhammadseo6730@gmail.com" id="emailText">muhammadseo6730<wbr>@gmail.com</a></div>
+          <div class="grow"><small>Email</small><a href="mailto:muhammadrajputt2@gmail.com" id="emailText">muhammadrajputt2<wbr>@gmail.com</a></div>
           <button class="copy-btn" id="copyBtn" type="button" aria-label="Copy email address">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span>
           </button>
@@ -1601,10 +1609,12 @@ main,footer,header{position:relative;z-index:2}
   <figure>
     <figcaption><span class="lb-meta"><span id="lbTitle"></span><small id="lbCap"></small></span><button class="lb-close" type="button" id="lbClose" aria-label="Close">×</button></figcaption>
     <div class="lb-stage">
-      <img id="lbImg" alt="">
+      <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+      <span class="lb-hint">Click image to zoom</span>
       <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
     </div>
+    <p class="lb-desc" id="lbDesc"></p>
     <div class="lb-dots" id="lbDots"></div>
   </figure>
 </dialog>
@@ -1801,8 +1811,10 @@ main,footer,header{position:relative;z-index:2}
       lbPrev = $('#lbPrev'), lbNext = $('#lbNext'), lbDots = $('#lbDots'), gal = [], gi = 0;
   function showSlide(i) {
     gi = (i + gal.length) % gal.length;
+    $('.lb-stage').classList.remove('zoomed');
     lbImg.src = gal[gi].src; lbImg.alt = gal[gi].cap;
     lbCap.textContent = gal.length > 1 ? (gi + 1) + ' / ' + gal.length + ' · ' + gal[gi].cap : '';
+    $('#lbDesc').textContent = gal[gi].desc || '';
     $$('button', lbDots).forEach(function (d, n) { d.classList.toggle('on', n === gi); });
   }
   $$('.lab-thumb').forEach(function (t) {
@@ -1820,6 +1832,12 @@ main,footer,header{position:relative;z-index:2}
       showSlide(0);
       if (lb.showModal) lb.showModal(); else window.open(gal[0].src, '_blank');
     });
+  });
+  lbImg.addEventListener('click', function (e) {
+    var st = $('.lb-stage'), sc = $('#lbScroll'), r = lbImg.getBoundingClientRect();
+    var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    st.classList.toggle('zoomed');
+    if (st.classList.contains('zoomed')) { sc.scrollLeft = fx * lbImg.naturalWidth - sc.clientWidth / 2; sc.scrollTop = fy * lbImg.naturalHeight - sc.clientHeight / 2; }
   });
   lbPrev.addEventListener('click', function () { showSlide(gi - 1); });
   lbNext.addEventListener('click', function () { showSlide(gi + 1); });
@@ -1839,7 +1857,7 @@ main,footer,header{position:relative;z-index:2}
   }
 
   /* ---------- Copy email ---------- */
-  var copyBtn = $('#copyBtn'), email = 'muhammadseo6730@gmail.com';
+  var copyBtn = $('#copyBtn'), email = 'muhammadrajputt2@gmail.com';
   copyBtn.addEventListener('click', function () {
     function done() {
       copyBtn.classList.add('done'); copyBtn.querySelector('span').textContent = 'Copied';
