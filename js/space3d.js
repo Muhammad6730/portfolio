@@ -142,8 +142,9 @@ if (orbR) {
 /* ---------------- sizing ---------------- */
 function resize() {
   if (bg) {
-    bg.setSize(innerWidth, innerHeight, false);
-    bgCam.aspect = innerWidth / innerHeight;
+    const vw = document.documentElement.clientWidth, vh = innerHeight;
+    bg.setSize(vw, vh, false);
+    bgCam.aspect = vw / vh;
     bgCam.updateProjectionMatrix();
   }
   if (orbR) {
